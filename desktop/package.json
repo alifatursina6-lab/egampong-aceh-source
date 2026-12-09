@@ -4,7 +4,7 @@
   "version": "3.0.0",
   "description": "Sistem Administrasi Gampong Aceh (Offline & Cloud Sync)",
   "main": "main.js",
-  "author": "E-Gampong Aceh",
+  "author": "E-Gampong Aceh <admin@egampong.id>",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -52,7 +52,9 @@
       "target": [
         "AppImage",
         "deb"
-      ]
+      ],
+      "maintainer": "E-Gampong Aceh <admin@egampong.id>"
     }
-  }
+  },
+  "homepage": "https://github.com/alifatursina6-lab/egampong-aceh-source"
 }

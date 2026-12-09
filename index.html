@@ -9,7 +9,7 @@
 <html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><style>
 /* === v37.7 QR VERIFIKASI === */
 .qr-ttd-cell{width:36mm;vertical-align:top;text-align:center;padding-right:4mm}
 .qr-verif-box{width:24mm;margin:0 auto;background:#fff;border:1px solid #111827;border-radius:1mm;padding:1.5mm 1mm;text-align:center;color:#111827}
@@ -1134,6 +1134,9 @@ window.terapkanVersiApp = function(){
     const klaimSuperAdmin = !!(akun && akun.isSuperAdmin === true);
     window.IS_SUPERADMIN = window.isSuperadminEmail(email) &&
       (versi === 'superadmin' || versi === 'desktop') && klaimSuperAdmin;
+    const _tvaKey = versi + '|' + email + '|' + (window.IS_SUPERADMIN ? '1' : '0');
+    if (window.__lastTerapkanKey === _tvaKey && document.getElementById('badge-versi-app')) return;
+    window.__lastTerapkanKey = _tvaKey;
     // Badge versi di header
     let badge = document.getElementById('badge-versi-app');
     if(!badge){
@@ -15260,38 +15263,6 @@ html body #tab-beranda #kartu-cuaca-beranda {
   #tab-panduan button {transition:none!important}
 }
 </style>
-
-
-
-
-
-<style id="egp-scroll-perf-2026">
-/* Optimasi scroll mulus di compositor thread (Android WebView, Windows, Linux) */
-html, body {
-  scroll-behavior: auto !important;
-  background-attachment: scroll !important;
-  overflow-x: clip !important;
-  -webkit-overflow-scrolling: touch !important;
-}
-/* Matikan ornamen fixed blur raksasa (110px/64px) yang bikin hang/macet saat scroll */
-.floating-orb {
-  display: none !important;
-}
-.blur-3xl, .blur-2xl {
-  filter: none !important;
-}
-/* Hilangkan backdrop-filter berat hanya pada komponen utama (tanpa selector * agar ringan) */
-.glass, .glass-strong, .surface-card, .modal-backdrop,
-header.sticky, nav, #mobile-bottom-nav, #toast-container > div,
-.backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-#aceh-marquee-sapaan .egp-marquee-track {
-  will-change: transform;
-}
-</style>
-
 </head><body><div class="WordSection1">${htmlKertas}</div>
 
 <!-- Tombol Verifikasi Mengambang -->
@@ -22544,58 +22515,64 @@ body {
 }
 </style>
 <style id="egp-beranda-demografi-fix-2026">
-/* === PERBAIKAN KONTRAS & ESTETIKA DASBOR BERANDA === */
-#tab-beranda .stat-card {
+/* === PERBAIKAN KONTRAS & ESTETIKA DASBOR BERANDA + DEMOGRAFI (ANTI PUTIH-DI-ATAS-PUTIH) === */
+html body #tab-beranda .stat-card,
+html body #tab-beranda .glass,
+html body #tab-beranda .surface-card,
+html body #tab-beranda .card-gradient {
   background: linear-gradient(145deg, #092c23 0%, #0e3d31 56%, #132a38 100%) !important;
   border: 1px solid rgba(245, 214, 122, 0.30) !important;
   border-radius: 20px !important;
-  box-shadow: 0 14px 32px -12px rgba(2, 24, 18, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 12px 28px -10px rgba(2, 24, 18, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
   color: #f8fafc !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
 }
-#tab-beranda .stat-card:hover {
-  transform: translateY(-3px) !important;
+html body #tab-beranda .stat-card:hover {
   border-color: rgba(245, 214, 122, 0.65) !important;
-  box-shadow: 0 20px 40px -12px rgba(2, 24, 18, 0.55) !important;
 }
-#tab-beranda .stat-card > div:first-child > span {
+/* Paksa kontras teks terang di atas kartu emerald gelap pada mode terang maupun gelap */
+html body #tab-beranda :is(.stat-card, .glass, .surface-card, .card-gradient) :is(h2, h3, h4, strong, .text-white, .text-slate-100, .text-slate-200) {
+  color: #ffffff !important;
+}
+html body #tab-beranda :is(.stat-card, .glass, .surface-card, .card-gradient) :is(p, span, div, .text-slate-300, .text-slate-400) {
+  color: #dbeafe;
+}
+html body #tab-beranda .stat-card > div:first-child > span {
   color: #cbd5e1 !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em !important;
 }
-#tab-beranda .stat-card h3 {
+html body #tab-beranda .stat-card h3 {
   font-size: clamp(1.75rem, 3vw, 2.25rem) !important;
   font-weight: 800 !important;
   line-height: 1.1 !important;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
 }
-#tab-beranda .stat-card #stat-total-penduduk { color: #ffffff !important; }
-#tab-beranda .stat-card #stat-lk { color: #34d399 !important; }
-#tab-beranda .stat-card #stat-pr { color: #f472b6 !important; }
-#tab-beranda .stat-card #stat-total-surat { color: #fbbf24 !important; }
-#tab-beranda .stat-card p {
-  color: #cbd5e1 !important;
+html body #tab-beranda .stat-card #stat-total-penduduk { color: #ffffff !important; }
+html body #tab-beranda .stat-card #stat-lk { color: #34d399 !important; }
+html body #tab-beranda .stat-card #stat-pr { color: #f472b6 !important; }
+html body #tab-beranda .stat-card #stat-total-surat { color: #fbbf24 !important; }
+html body #tab-beranda .stat-card p { color: #cbd5e1 !important; }
+html body #tab-beranda .stat-card p span { color: #f5d67a !important; }
+html body #tab-beranda :is(.glass, .surface-card) .text-amber-300,
+html body #tab-beranda :is(.glass, .surface-card) .text-amber-400 { color: #fde68a !important; }
+html body #tab-beranda :is(.glass, .surface-card) .text-emerald-300,
+html body #tab-beranda :is(.glass, .surface-card) .text-emerald-400 { color: #6ee7b7 !important; }
+html body #tab-beranda :is(.glass, .surface-card) .text-sky-300,
+html body #tab-beranda :is(.glass, .surface-card) .text-blue-300 { color: #93c5fd !important; }
+
+/* Kartu sub-item di dalam Demografi Kelompok Usia & Bantuan */
+html body #tab-beranda .glass [onclick] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(245, 214, 122, 0.22) !important;
 }
-#tab-beranda .stat-card p span {
-  color: #f5d67a !important;
+html body #tab-beranda .glass [onclick]:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(245, 214, 122, 0.55) !important;
 }
-#tab-beranda > .space-y-4 > div:first-child h3 {
-  color: #f8fafc !important;
-}
-html:not(.dark) #tab-beranda > .space-y-4 > div:first-child h3 {
-  color: #0b3b2c !important;
-}
-html:not(.dark) #tab-beranda > .space-y-4 > div:first-child > span {
-  color: #334155 !important;
-}
-html:not(.dark) #tab-beranda > .space-y-4 > div:first-child > span .text-amber-300 {
-  color: #b45309 !important;
-}
+/* Hindari nested scroll trap di HP untuk daftar Pendidikan & Pekerjaan */
 #demografi-pendidikan-list,
 #demografi-pekerjaan-list {
-  max-height: 360px;
-  overflow-y: auto;
-  padding-right: 4px;
+  max-height: none !important;
+  overflow: visible !important;
 }
 </style>
 <style id="egp-aceh-marquee-2026">
@@ -22774,6 +22751,45 @@ input, textarea, select, [contenteditable="true"] {
   });
 })();
 </script>
+
+
+<style id="egp-scroll-perf-2026">
+/* Scroll alami mulus di HP & PC tanpa memutus window scroll */
+html, body {
+  scroll-behavior: auto !important;
+  background-attachment: scroll !important;
+}
+/* Hilangkan 300ms tap delay pada tombol & elemen interaktif sentuh */
+button, a, input, select, textarea, label, [role="button"], [onclick],
+.stat-card, .tab-btn, #mobile-bottom-nav button {
+  touch-action: manipulation;
+}
+/* Matikan ornamen fixed blur 110px & backdrop-filter berat penyebab hang saat scroll */
+.floating-orb {
+  display: none !important;
+}
+.blur-3xl, .blur-2xl {
+  filter: none !important;
+}
+.glass, .glass-strong, .surface-card, .modal-backdrop,
+header.sticky, nav, #mobile-bottom-nav, #toast-container > div,
+.backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+@media (max-width: 768px) {
+  main, #app-main, .app-shell-main {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+  }
+  button, [role="button"], #mobile-bottom-nav button {
+    min-height: 44px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+}
+</style>
 
 </body>
 
