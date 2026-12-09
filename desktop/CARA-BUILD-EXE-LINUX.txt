@@ -1,0 +1,14 @@
+CARA BUILD INSTALLER WINDOWS (.EXE) & LINUX (.AppImage / .DEB)
+==================================================================
+1. Lewat GitHub Actions (Otomatis, Tanpa Install Alat Berat di PC):
+   - Upload seluruh isi folder ini ke repository GitHub baru.
+   - Buka tab Actions -> jalankan "Build Windows EXE & Linux AppImage/DEB".
+   - Setelah selesai, download:
+     * E-Gampong-Windows-EXE-Installer (berisi Setup .exe untuk Windows)
+     * E-Gampong-Linux-AppImage-DEB (berisi .AppImage dan .deb untuk Linux)
+
+2. Build Lokal di PC (jika sudah terpasang Node.js 18+):
+   - Jalankan: npm install
+   - Untuk Windows Installer (.exe): npm run build:win
+   - Untuk Linux (.AppImage & .deb): npm run build:linux
+   - Hasil ada di folder dist/

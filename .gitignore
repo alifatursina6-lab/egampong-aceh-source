@@ -1,0 +1,8 @@
+node_modules/
+desktop/node_modules/
+desktop/dist/
+android/.gradle/
+android/build/
+android/app/build/
+*.iml
+.DS_Store

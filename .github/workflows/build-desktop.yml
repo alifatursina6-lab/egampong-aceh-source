@@ -1,0 +1,51 @@
+name: Build Windows EXE & Linux AppImage/DEB
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm install
+      - name: Build Windows Installer (.exe)
+        run: npm run build:win
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: E-Gampong-Windows-EXE-Installer
+          path: desktop/dist/*.exe
+
+  build-linux:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm install
+      - name: Build Linux AppImage & DEB
+        run: npm run build:linux
+      - name: Upload Linux Packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: E-Gampong-Linux-AppImage-DEB
+          path: |
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
